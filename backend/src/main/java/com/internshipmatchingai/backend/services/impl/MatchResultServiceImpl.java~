@@ -1,0 +1,40 @@
+package com.internshipmatchingai.backend.services.impl;
+
+import com.internshipmatchingai.backend.entities.MatchResult;
+import com.internshipmatchingai.backend.exceptions.ResourceNotFoundException;
+import com.internshipmatchingai.backend.repositories.MatchResultRepository;
+import com.internshipmatchingai.backend.services.MatchResultService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class MatchResultServiceImpl implements MatchResultService {
+
+    private final MatchResultRepository matchResultRepository;
+
+    @Override
+    public MatchResult create(MatchResult matchResult) {
+        return matchResultRepository.save(matchResult);
+    }
+
+    @Override
+    public List<MatchResult> getByStudent(Long studentId) {
+        return matchResultRepository.findByStudentIdOrderByScoreDesc(studentId);
+    }
+
+    @Override
+    public List<MatchResult> getByInternship(Long internshipId) {
+        return matchResultRepository.findByInternshipIdOrderByScoreDesc(internshipId);
+    }
+
+    @Override
+    public void delete(Long id) {
+        if (!matchResultRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Match result not found with id: " + id);
+        }
+        matchResultRepository.deleteById(id);
+    }
+}

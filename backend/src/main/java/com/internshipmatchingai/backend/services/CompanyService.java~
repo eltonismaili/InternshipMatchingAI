@@ -1,0 +1,20 @@
+package com.internshipmatchingai.backend.services;
+
+import com.internshipmatchingai.backend.entities.Company;
+
+import java.util.List;
+
+public interface CompanyService {
+
+    Company createCompanyForUser(Long userId, Company company);
+
+    Company getCompanyById(Long id);
+
+    Company getCompanyByUserId(Long userId);
+
+    List<Company> getAllCompanies();
+
+    Company updateCompany(Long id, Company updatedCompany);
+
+    void deleteCompany(Long id);
+}

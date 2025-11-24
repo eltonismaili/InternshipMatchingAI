@@ -1,0 +1,15 @@
+package com.internshipmatchingai.backend.mappers;
+
+import com.internshipmatchingai.backend.entities.StudentProfile;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+@Mapper(componentModel = "spring")
+public interface StudentProfileMapper {
+
+    @Mapping(source = "user.id", target = "userId")
+    StudentProfileD toDTO(StudentProfile profile);
+
+    @Mapping(target = "user", ignore = true) // user must be set in service
+    StudentProfile toEntity(StudentProfileDTO dto);
+}

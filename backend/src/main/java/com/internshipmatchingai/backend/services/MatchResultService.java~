@@ -1,0 +1,16 @@
+package com.internshipmatchingai.backend.services;
+
+import com.internshipmatchingai.backend.entities.MatchResult;
+
+import java.util.List;
+
+public interface MatchResultService {
+
+    MatchResult create(MatchResult matchResult);
+
+    List<MatchResult> getByStudent(Long studentId);
+
+    List<MatchResult> getByInternship(Long internshipId);
+
+    void delete(Long id);
+}

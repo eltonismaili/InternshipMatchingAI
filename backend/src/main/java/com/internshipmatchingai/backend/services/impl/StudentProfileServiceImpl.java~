@@ -1,0 +1,68 @@
+package com.internshipmatchingai.backend.services.impl;
+
+import com.internshipmatchingai.backend.entities.StudentProfile;
+import com.internshipmatchingai.backend.entities.User;
+import com.internshipmatchingai.backend.exceptions.ResourceNotFoundException;
+import com.internshipmatchingai.backend.repositories.StudentProfileRepository;
+import com.internshipmatchingai.backend.repositories.UserRepository;
+import com.internshipmatchingai.backend.services.StudentProfileService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class StudentProfileServiceImpl implements StudentProfileService {
+
+    private final StudentProfileRepository studentProfileRepository;
+    private final UserRepository userRepository;
+
+    @Override
+    public StudentProfile createForUser(Long userId, StudentProfile profile) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + userId));
+
+        profile.setUser(user);
+        return studentProfileRepository.save(profile);
+    }
+
+    @Override
+    public StudentProfile getById(Long id) {
+        return studentProfileRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Student profile not found with id: " + id));
+    }
+
+    @Override
+    public StudentProfile getByUserId(Long userId) {
+        return studentProfileRepository.findByUserId(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Student profile not found for user id: " + userId));
+    }
+
+    @Override
+    public List<StudentProfile> getAll() {
+        return studentProfileRepository.findAll();
+    }
+
+    @Override
+    public StudentProfile updateProfile(Long id, StudentProfile updatedProfile) {
+        StudentProfile existing = getById(id);
+
+        existing.setUniversity(updatedProfile.getUniversity());
+        existing.setFieldOfStudy(updatedProfile.getFieldOfStudy());
+        existing.setYear(updatedProfile.getYear());
+        existing.setSkills(updatedProfile.getSkills());
+        existing.setBio(updatedProfile.getBio());
+        existing.setCvFilePath(updatedProfile.getCvFilePath());
+
+        return studentProfileRepository.save(existing);
+    }
+
+    @Override
+    public void deleteProfile(Long id) {
+        if (!studentProfileRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Student profile not found with id: " + id);
+        }
+        studentProfileRepository.deleteById(id);
+    }
+}

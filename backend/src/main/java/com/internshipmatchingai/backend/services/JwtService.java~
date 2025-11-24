@@ -1,0 +1,4 @@
+package com.internshipmatchingai.backend.services;
+
+public class JwtService {
+}

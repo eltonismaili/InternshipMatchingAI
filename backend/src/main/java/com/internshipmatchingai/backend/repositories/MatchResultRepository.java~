@@ -1,0 +1,4 @@
+package com.internshipmatchingai.backend.repositories;
+
+public class MatchResultRepository {
+}
